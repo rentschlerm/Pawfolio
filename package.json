@@ -5,7 +5,8 @@
   "private": true,
   "scripts": {
     "start": "expo start",
-    "android": "expo start --android"
+    "android": "expo start --android",
+    "postinstall": "node scripts/fix-expo-modules.js"
   },
   "dependencies": {
     "@expo/vector-icons": "^15.0.2",
