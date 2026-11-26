@@ -1,0 +1,54 @@
+{
+  "expo": {
+    "name": "Pawfolio",
+    "slug": "pawfolio",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#FFF8F1",
+    "android": {
+      "package": "com.rentschler.pawfolio",
+      "versionCode": 1,
+      "permissions": [
+        "CAMERA",
+        "POST_NOTIFICATIONS",
+        "SCHEDULE_EXACT_ALARM",
+        "RECEIVE_BOOT_COMPLETED"
+      ],
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundImage": "./assets/adaptive-bg.png",
+        "backgroundColor": "#F47A45"
+      }
+    },
+    "ios": {
+      "bundleIdentifier": "com.rentschler.pawfolio",
+      "supportsTablet": false
+    },
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Pawfolio needs your photos so you can upload vet cards and pet pictures.",
+          "cameraPermission": "Pawfolio uses the camera to scan vet cards, receipts and pet photos."
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#FF7A45"
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 180,
+          "resizeMode": "contain",
+          "backgroundColor": "#FFF8F1"
+        }
+      ]
+    ],
+    "icon": "./assets/icon.png"
+  }
+}

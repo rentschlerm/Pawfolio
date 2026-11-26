@@ -1,0 +1,31 @@
+export const C = {
+  bg: '#FFF8F1',
+  card: '#FFFFFF',
+  primary: '#FF7A45',
+  primaryDark: '#E35F2B',
+  soft: '#FFEFE5',
+  text: '#2B2118',
+  sub: '#8A7B6E',
+  faint: '#B9ADA2',
+  border: '#F0E4D8',
+  green: '#22A06B',
+  greenSoft: '#E3F6EC',
+  red: '#E5484D',
+  redSoft: '#FDE8E8',
+  amber: '#E59A0B',
+  amberSoft: '#FFF4D6',
+  blue: '#3B82F6',
+  blueSoft: '#E6EFFE',
+  purple: '#8B5CF6',
+  purpleSoft: '#EFE9FE',
+  teal: '#0EA5A4',
+  tealSoft: '#DDF5F4',
+};
+
+export const shadow = {
+  shadowColor: '#7A4A2A',
+  shadowOpacity: 0.08,
+  shadowRadius: 10,
+  shadowOffset: { width: 0, height: 4 },
+  elevation: 2,
+};
