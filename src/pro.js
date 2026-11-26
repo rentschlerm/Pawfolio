@@ -3,7 +3,7 @@
 import { today } from './utils';
 
 export const FREE_LIMITS = {
-  pets: 2,
+  pets: 1,
   scansPerMonth: 3,
 };
 

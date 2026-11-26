@@ -8,7 +8,7 @@ A one-stop pet care & documentation app (Expo / React Native, Android-first). Al
   - **Lab results** → blood work values + test kits (Ehrlichia, heartworm, parvo, FIV/FeLV…), then a plain-language report: normal/high/low, range bars, patterns (e.g. anemia + low platelets → tick disease), questions to ask the vet
   - **Prescriptions** → medicines, dose, SID/BID/TID schedule, duration → reminders; built-in medicine guide (50+ vet drugs) and Rx abbreviation decoder
   - Everything is shown on a review screen first so the owner can fix OCR mistakes
-- **Free vs Pro** (`src/pro.js`): free = 2 pets + 3 smart scans/month; Pro = unlimited + lab history trends. Billing is stubbed for RevenueCat.
+- **Free vs Pro** (`src/pro.js`): free = 1 pet + 3 smart scans/month; Pro = unlimited + lab history trends. Billing is stubbed for RevenueCat.
 - **Onboarding**, raised Scan button, app icon, adaptive icon, splash, Play Store icon + feature graphic (`store-assets/`)
 - **Multiple pets** — photo, breed, birthday (age + "human years"), microchip, registration, allergies, conditions, diet, insurance
 - **Document vault** — scan vet cards (camera, gallery or PDF), lab results, X-rays, registration, receipts; multi-page, zoomable, shareable; photos attached to vaccines/visits/meds/expenses show up here too
