@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Text, TouchableOpacity, Alert, TextInput, useWindowDimensions } from 'react-native';
+import { View, Text, TouchableOpacity, Alert, TextInput, useWindowDimensions, KeyboardAvoidingView, ScrollView } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Screen, Card, Btn, Badge } from '../components';
@@ -88,7 +88,8 @@ export function Onboarding() {
   const last = i === SLIDES.length - 1;
   const finish = () => store.updateSettings({ onboarded: true, ownerName: name.trim() || store.state.settings.ownerName });
   return (
-    <View style={{ flex: 1, backgroundColor: s.color, paddingTop: insets.top + 20, paddingBottom: insets.bottom + 20, paddingHorizontal: 24 }}>
+    <KeyboardAvoidingView behavior="padding" style={{ flex: 1, backgroundColor: s.color }}>
+    <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ flexGrow: 1, paddingTop: insets.top + 20, paddingBottom: insets.bottom + 20, paddingHorizontal: 24 }}>
       <View style={{ flexDirection: 'row', justifyContent: 'flex-end' }}>
         {!last ? <TouchableOpacity onPress={finish}><Text style={{ color: '#ffffffcc', fontWeight: '700' }}>Skip</Text></TouchableOpacity> : <View style={{ height: 18 }} />}
       </View>
@@ -116,6 +117,7 @@ export function Onboarding() {
       <TouchableOpacity onPress={() => (last ? finish() : setI(i + 1))} activeOpacity={0.9} style={{ backgroundColor: '#fff', borderRadius: 16, paddingVertical: 16, alignItems: 'center' }}>
         <Text style={{ color: s.color, fontWeight: '800', fontSize: 17 }}>{last ? 'Let’s go!' : 'Next'}</Text>
       </TouchableOpacity>
-    </View>
+    </ScrollView>
+    </KeyboardAvoidingView>
   );
 }

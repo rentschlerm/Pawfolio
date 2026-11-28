@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { View, Text, TouchableOpacity, TextInput, ScrollView, Switch, Image, StyleSheet, Platform } from 'react-native';
+import React, { useState, useRef, useEffect } from 'react';
+import { View, Text, TouchableOpacity, TextInput, ScrollView, Switch, Image, StyleSheet, Platform, Keyboard, KeyboardAvoidingView } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -34,20 +34,83 @@ export function HeaderBtn({ icon, onPress, color = C.text }) {
   );
 }
 
+// Keeps the focused text field visible above the keyboard (Android edge-to-edge + iOS).
+function useKeepFocusedVisible(scrollRef, scrollY, extraBottom) {
+  useEffect(() => {
+    let kbTop = null;
+    let lastInput = null;
+    let timer = null;
+    const ensure = () => {
+      const input = TextInput.State.currentlyFocusedInput && TextInput.State.currentlyFocusedInput();
+      if (!input || kbTop === null || !scrollRef.current || !input.measureInWindow) return;
+      input.measureInWindow((x, y, w, h) => {
+        const visibleBottom = kbTop - extraBottom.current - 16;
+        const overlap = y + h - visibleBottom;
+        if (overlap > 0) scrollRef.current.scrollTo({ y: scrollY.current + overlap, animated: true });
+        else if (y < 90) scrollRef.current.scrollTo({ y: Math.max(0, scrollY.current - (90 - y)), animated: true });
+      });
+    };
+    const show = Keyboard.addListener(Platform.OS === 'ios' ? 'keyboardWillShow' : 'keyboardDidShow', (e) => {
+      kbTop = e.endCoordinates.screenY;
+      setTimeout(ensure, Platform.OS === 'ios' ? 280 : 120);
+      // Re-check when the user taps a different field while the keyboard stays open.
+      clearInterval(timer);
+      timer = setInterval(() => {
+        const cur = TextInput.State.currentlyFocusedInput && TextInput.State.currentlyFocusedInput();
+        if (cur && cur !== lastInput) {
+          lastInput = cur;
+          setTimeout(ensure, 60);
+        }
+      }, 250);
+    });
+    const hide = Keyboard.addListener(Platform.OS === 'ios' ? 'keyboardWillHide' : 'keyboardDidHide', () => {
+      kbTop = null;
+      lastInput = null;
+      clearInterval(timer);
+    });
+    return () => {
+      show.remove();
+      hide.remove();
+      clearInterval(timer);
+    };
+  }, []); // eslint-disable-line
+}
+
 export function Screen({ title, subtitle, right, back = true, children, scroll = true, footer, header }) {
   const insets = useSafeAreaInsets();
+  const scrollRef = useRef(null);
+  const scrollY = useRef(0);
+  const footerH = useRef(0);
+  const [kbOpen, setKbOpen] = useState(false);
+  useKeepFocusedVisible(scrollRef, scrollY, footerH);
+  useEffect(() => {
+    const a = Keyboard.addListener('keyboardDidShow', () => setKbOpen(true));
+    const b = Keyboard.addListener('keyboardDidHide', () => setKbOpen(false));
+    return () => { a.remove(); b.remove(); };
+  }, []);
   return (
-    <View style={{ flex: 1, backgroundColor: C.bg }}>
+    <KeyboardAvoidingView style={{ flex: 1, backgroundColor: C.bg }} behavior="padding">
       {header || <Header title={title} subtitle={subtitle} right={right} back={back} />}
       {scroll ? (
-        <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 32 + (footer ? 0 : insets.bottom) }} keyboardShouldPersistTaps="handled">
+        <ScrollView
+          ref={scrollRef}
+          onScroll={(e) => { scrollY.current = e.nativeEvent.contentOffset.y; }}
+          scrollEventThrottle={16}
+          contentContainerStyle={{ padding: 16, paddingBottom: (kbOpen ? 120 : 32) + (footer ? 0 : insets.bottom) }}
+          keyboardShouldPersistTaps="handled"
+          keyboardDismissMode="on-drag"
+        >
           {children}
         </ScrollView>
       ) : (
         <View style={{ flex: 1 }}>{children}</View>
       )}
-      {footer ? <View style={[s.footer, { paddingBottom: 12 + insets.bottom }]}>{footer}</View> : null}
-    </View>
+      {footer ? (
+        <View onLayout={(e) => { footerH.current = e.nativeEvent.layout.height; }} style={[s.footer, { paddingBottom: kbOpen ? 10 : 12 + insets.bottom }]}>
+          {footer}
+        </View>
+      ) : null}
+    </KeyboardAvoidingView>
   );
 }
 
